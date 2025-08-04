@@ -127,7 +127,7 @@ class _TripListCardState extends State<TripListCard> {
               style: AppTextStyles.bodyText2.copyWith(
                 color: Theme.of(context).textTheme.bodyMedium?.color,
               ),
-              maxLines: showMore ? 5 : 2, // Limit description lines
+              maxLines: showMore ? 5 : 2,
               overflow: TextOverflow.ellipsis,
             ),
             const SizedBox(height: 4),

@@ -147,11 +147,11 @@ class ProfileScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
       decoration: BoxDecoration(
-        color: Theme.of(context).cardColor, // Use theme color
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(10),
         boxShadow: [
           BoxShadow(
-            color: Theme.of(context).shadowColor, // Use theme color
+            color: Theme.of(context).shadowColor,
             blurRadius: 2,
             offset: const Offset(0, 2),
           ),
@@ -178,18 +178,14 @@ class ProfileScreen extends StatelessWidget {
         Text(
           title,
           style: AppTextStyles.bodyText1.copyWith(
-            color: Theme.of(
-              context,
-            ).textTheme.bodyLarge?.color, // Use theme text color
+            color: Theme.of(context).textTheme.bodyLarge?.color,
             fontWeight: FontWeight.w500,
           ),
         ),
         Text(
           value,
           style: AppTextStyles.bodyText1.copyWith(
-            color: Theme.of(
-              context,
-            ).textTheme.bodyLarge?.color, // Use theme text color
+            color: Theme.of(context).textTheme.bodyLarge?.color,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -206,11 +202,11 @@ class ProfileScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       decoration: BoxDecoration(
-        color: Theme.of(context).cardColor, // Use theme color
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Theme.of(context).shadowColor, // Use theme color
+            color: Theme.of(context).shadowColor,
             blurRadius: 2,
             offset: const Offset(0, 2),
           ),
@@ -224,9 +220,7 @@ class ProfileScreen extends StatelessWidget {
               Text(
                 localizations.language,
                 style: AppTextStyles.bodyText1.copyWith(
-                  color: Theme.of(
-                    context,
-                  ).textTheme.bodyLarge?.color, // Use theme text color
+                  color: Theme.of(context).textTheme.bodyLarge?.color,
                 ),
               ),
               DropdownButton<Locale>(
@@ -238,9 +232,7 @@ class ProfileScreen extends StatelessWidget {
                     child: Text(
                       localizations.english,
                       style: AppTextStyles.bodyText1.copyWith(
-                        color: Theme.of(
-                          context,
-                        ).textTheme.bodyLarge?.color, // Use theme text color
+                        color: Theme.of(context).textTheme.bodyLarge?.color,
                       ),
                     ),
                   ),
@@ -249,9 +241,7 @@ class ProfileScreen extends StatelessWidget {
                     child: Text(
                       localizations.german,
                       style: AppTextStyles.bodyText1.copyWith(
-                        color: Theme.of(
-                          context,
-                        ).textTheme.bodyLarge?.color, // Use theme text color
+                        color: Theme.of(context).textTheme.bodyLarge?.color,
                       ),
                     ),
                   ),
@@ -260,9 +250,7 @@ class ProfileScreen extends StatelessWidget {
                     child: Text(
                       localizations.turkish,
                       style: AppTextStyles.bodyText1.copyWith(
-                        color: Theme.of(
-                          context,
-                        ).textTheme.bodyLarge?.color, // Use theme text color
+                        color: Theme.of(context).textTheme.bodyLarge?.color,
                       ),
                     ),
                   ),
@@ -286,9 +274,7 @@ class ProfileScreen extends StatelessWidget {
               Text(
                 localizations.darkTheme,
                 style: AppTextStyles.bodyText1.copyWith(
-                  color: Theme.of(
-                    context,
-                  ).textTheme.bodyLarge?.color, // Use theme text color
+                  color: Theme.of(context).textTheme.bodyLarge?.color,
                 ),
               ),
               Switch(

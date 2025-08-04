@@ -141,9 +141,9 @@ class LoginScreen extends StatelessWidget {
                             obscureText: true,
                             decoration: InputDecoration(
                               filled: true,
-                              fillColor: Theme.of(context)
-                                  .colorScheme
-                                  .onPrimary, // Use onPrimary for text field background
+                              fillColor: Theme.of(
+                                context,
+                              ).colorScheme.onPrimary,
                               hintText: localizations.enterPassword,
                               hintStyle: AppTextStyles.bodyText1.copyWith(
                                 color: AppColors.searchTextColor,
@@ -211,12 +211,12 @@ class LoginScreen extends StatelessWidget {
                               ),
                             ),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Theme.of(context)
-                                  .colorScheme
-                                  .onPrimary, // Use onPrimary for button background
-                              foregroundColor: Theme.of(context)
-                                  .colorScheme
-                                  .onSurface, // Use onSurface for button text color
+                              backgroundColor: Theme.of(
+                                context,
+                              ).colorScheme.onPrimary,
+                              foregroundColor: Theme.of(
+                                context,
+                              ).colorScheme.onSurface,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(
                                   size.width * 0.07,

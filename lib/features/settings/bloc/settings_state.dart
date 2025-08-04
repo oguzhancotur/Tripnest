@@ -20,7 +20,7 @@ class SettingsState {
   factory SettingsState.initial() {
     return const SettingsState(
       themeMode: ThemeMode.system,
-      locale: Locale('de'), // Varsayılan Almanca
+      locale: Locale('de'),
     );
   }
 

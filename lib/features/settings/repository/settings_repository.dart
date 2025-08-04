@@ -28,7 +28,7 @@ class SettingsRepository {
 
   Future<Locale> loadLocale() async {
     final prefs = await SharedPreferences.getInstance();
-    final languageCode = prefs.getString(_localeKey) ?? 'de'; // Varsayılan Almanca
+    final languageCode = prefs.getString(_localeKey) ?? 'de';
     return Locale(languageCode);
   }
 
@@ -55,7 +55,10 @@ class SettingsRepository {
       await prefs.remove(_filterCategoryKey);
     }
     if (dateRange != null) {
-      await prefs.setString(_filterStartDateKey, dateRange.start.toIso8601String());
+      await prefs.setString(
+        _filterStartDateKey,
+        dateRange.start.toIso8601String(),
+      );
       await prefs.setString(_filterEndDateKey, dateRange.end.toIso8601String());
     } else {
       await prefs.remove(_filterStartDateKey);

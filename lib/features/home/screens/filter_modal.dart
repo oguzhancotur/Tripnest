@@ -38,17 +38,16 @@ class _FilterModalState extends State<FilterModal> {
     final tripBloc = context.read<TripBloc>();
     final settingsBloc = context.read<SettingsBloc>();
 
-    // Mevcut tüm seyahatlerden benzersiz filtre seçeneklerini al
     final allTrips = tripBloc.allTrips;
     final countries = allTrips.map((e) => e.country).toSet().toList()..sort();
     final regions = allTrips.map((e) => e.region).toSet().toList()..sort();
     final categories = allTrips.map((e) => e.category).toSet().toList()..sort();
 
     return Container(
-      height: MediaQuery.of(context).size.height * 0.8, // Modal yüksekliği
+      height: MediaQuery.of(context).size.height * 0.8,
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: Theme.of(context).scaffoldBackgroundColor, // Tema rengi
+        color: Theme.of(context).scaffoldBackgroundColor,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(16.0)),
       ),
       child: Column(
@@ -74,10 +73,10 @@ class _FilterModalState extends State<FilterModal> {
                     _selectedCategory = null;
                     _selectedDateRange = null;
                   });
-                  // Filtreleri temizle ve tüm seyahatleri tekrar yükle
+
                   tripBloc.add(LoadTrips());
                   settingsBloc.add(ClearFilterPreferences());
-                  Navigator.of(context).pop(); // Modalı kapat
+                  Navigator.of(context).pop();
                 },
               ),
             ],
@@ -95,12 +94,8 @@ class _FilterModalState extends State<FilterModal> {
                         color: Theme.of(context).hintColor,
                       ),
                     ),
-                    dropdownColor: Theme.of(
-                      context,
-                    ).cardColor, // Dropdown menu background color
-                    iconEnabledColor: Theme.of(
-                      context,
-                    ).iconTheme.color, // Dropdown icon color
+                    dropdownColor: Theme.of(context).cardColor,
+                    iconEnabledColor: Theme.of(context).iconTheme.color,
                     items: countries.map((country) {
                       return DropdownMenuItem(
                         value: country,
@@ -146,12 +141,8 @@ class _FilterModalState extends State<FilterModal> {
                         color: Theme.of(context).hintColor,
                       ),
                     ),
-                    dropdownColor: Theme.of(
-                      context,
-                    ).cardColor, // Dropdown menu background color
-                    iconEnabledColor: Theme.of(
-                      context,
-                    ).iconTheme.color, // Dropdown icon color
+                    dropdownColor: Theme.of(context).cardColor,
+                    iconEnabledColor: Theme.of(context).iconTheme.color,
                     items: regions.map((region) {
                       return DropdownMenuItem(
                         value: region,
@@ -197,12 +188,8 @@ class _FilterModalState extends State<FilterModal> {
                         color: Theme.of(context).hintColor,
                       ),
                     ),
-                    dropdownColor: Theme.of(
-                      context,
-                    ).cardColor, // Dropdown menu background color
-                    iconEnabledColor: Theme.of(
-                      context,
-                    ).iconTheme.color, // Dropdown icon color
+                    dropdownColor: Theme.of(context).cardColor,
+                    iconEnabledColor: Theme.of(context).iconTheme.color,
                     items: categories.map((category) {
                       return DropdownMenuItem(
                         value: category,
@@ -263,21 +250,19 @@ class _FilterModalState extends State<FilterModal> {
                           return Theme(
                             data: Theme.of(context).copyWith(
                               colorScheme: ColorScheme.light(
-                                primary: Theme.of(context)
-                                    .colorScheme
-                                    .primary, // header background color
+                                primary: Theme.of(context).colorScheme.primary,
                                 onPrimary: Theme.of(
                                   context,
-                                ).colorScheme.onPrimary, // header text color
+                                ).colorScheme.onPrimary,
                                 onSurface: Theme.of(
                                   context,
-                                ).colorScheme.onSurface, // body text color
+                                ).colorScheme.onSurface,
                               ),
                               textButtonTheme: TextButtonThemeData(
                                 style: TextButton.styleFrom(
                                   foregroundColor: Theme.of(
                                     context,
-                                  ).colorScheme.primary, // button text color
+                                  ).colorScheme.primary,
                                 ),
                               ),
                             ),
@@ -315,7 +300,7 @@ class _FilterModalState extends State<FilterModal> {
                   dateRange: _selectedDateRange,
                 ),
               );
-              Navigator.of(context).pop(); // Modalı kapat
+              Navigator.of(context).pop();
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: Theme.of(context).colorScheme.primary,
@@ -326,9 +311,7 @@ class _FilterModalState extends State<FilterModal> {
               padding: const EdgeInsets.symmetric(vertical: 12.0),
             ),
             child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16.0,
-              ), // yazının sağ-sol boşluğu
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
               child: Text(
                 localizations.applyFilter,
                 style: AppTextStyles.buttonTextStyle.copyWith(

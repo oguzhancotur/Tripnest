@@ -4,7 +4,8 @@ import 'package:tripnest/features/profile/models/user_model.dart';
 class ProfileRepository {
   final FirebaseFirestore _firestore;
 
-  ProfileRepository({FirebaseFirestore? firestore}) : _firestore = firestore ?? FirebaseFirestore.instance;
+  ProfileRepository({FirebaseFirestore? firestore})
+    : _firestore = firestore ?? FirebaseFirestore.instance;
 
   Future<UserModel?> getUserDetails(String uid) async {
     try {
@@ -14,7 +15,6 @@ class ProfileRepository {
       }
       return null;
     } catch (e) {
-      // Hata yönetimi eklenebilir
       print(e);
       rethrow;
     }

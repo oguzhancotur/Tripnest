@@ -38,7 +38,6 @@ class _FilterScreenState extends State<FilterScreen> {
     final tripBloc = context.read<TripBloc>();
     final settingsBloc = context.read<SettingsBloc>();
 
-    // Mevcut tüm seyahatlerden benzersiz filtre seçeneklerini al
     final allTrips = tripBloc.allTrips;
     final countries = allTrips.map((e) => e.country).toSet().toList()..sort();
     final regions = allTrips.map((e) => e.region).toSet().toList()..sort();
@@ -48,11 +47,16 @@ class _FilterScreenState extends State<FilterScreen> {
       appBar: AppBar(
         title: Text(
           localizations.filter,
-          style: AppTextStyles.headline2.copyWith(color: Theme.of(context).appBarTheme.titleTextStyle?.color),
+          style: AppTextStyles.headline2.copyWith(
+            color: Theme.of(context).appBarTheme.titleTextStyle?.color,
+          ),
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.clear, color: Theme.of(context).appBarTheme.foregroundColor),
+            icon: Icon(
+              Icons.clear,
+              color: Theme.of(context).appBarTheme.foregroundColor,
+            ),
             onPressed: () {
               setState(() {
                 _selectedCountry = null;
@@ -60,7 +64,7 @@ class _FilterScreenState extends State<FilterScreen> {
                 _selectedCategory = null;
                 _selectedDateRange = null;
               });
-              // Filtreleri temizle ve tüm seyahatleri tekrar yükle
+
               tripBloc.add(LoadTrips());
               settingsBloc.add(ClearFilterPreferences());
             },
@@ -79,8 +83,8 @@ class _FilterScreenState extends State<FilterScreen> {
                   color: Theme.of(context).hintColor,
                 ),
               ),
-              dropdownColor: Theme.of(context).cardColor, // Dropdown menu background color
-              iconEnabledColor: Theme.of(context).iconTheme.color, // Dropdown icon color
+              dropdownColor: Theme.of(context).cardColor,
+              iconEnabledColor: Theme.of(context).iconTheme.color,
               items: countries.map((country) {
                 return DropdownMenuItem(
                   value: country,
@@ -104,12 +108,16 @@ class _FilterScreenState extends State<FilterScreen> {
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8.0),
                   borderSide: BorderSide(
-                    color: Theme.of(context).colorScheme.primary.withOpacity(0.5),
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.primary.withOpacity(0.5),
                   ),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8.0),
-                  borderSide: BorderSide(color: Theme.of(context).colorScheme.primary),
+                  borderSide: BorderSide(
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
                 ),
               ),
             ),
@@ -122,8 +130,8 @@ class _FilterScreenState extends State<FilterScreen> {
                   color: Theme.of(context).hintColor,
                 ),
               ),
-              dropdownColor: Theme.of(context).cardColor, // Dropdown menu background color
-              iconEnabledColor: Theme.of(context).iconTheme.color, // Dropdown icon color
+              dropdownColor: Theme.of(context).cardColor,
+              iconEnabledColor: Theme.of(context).iconTheme.color,
               items: regions.map((region) {
                 return DropdownMenuItem(
                   value: region,
@@ -147,12 +155,16 @@ class _FilterScreenState extends State<FilterScreen> {
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8.0),
                   borderSide: BorderSide(
-                    color: Theme.of(context).colorScheme.primary.withOpacity(0.5),
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.primary.withOpacity(0.5),
                   ),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8.0),
-                  borderSide: BorderSide(color: Theme.of(context).colorScheme.primary),
+                  borderSide: BorderSide(
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
                 ),
               ),
             ),
@@ -165,8 +177,8 @@ class _FilterScreenState extends State<FilterScreen> {
                   color: Theme.of(context).hintColor,
                 ),
               ),
-              dropdownColor: Theme.of(context).cardColor, // Dropdown menu background color
-              iconEnabledColor: Theme.of(context).iconTheme.color, // Dropdown icon color
+              dropdownColor: Theme.of(context).cardColor,
+              iconEnabledColor: Theme.of(context).iconTheme.color,
               items: categories.map((category) {
                 return DropdownMenuItem(
                   value: category,
@@ -190,12 +202,16 @@ class _FilterScreenState extends State<FilterScreen> {
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8.0),
                   borderSide: BorderSide(
-                    color: Theme.of(context).colorScheme.primary.withOpacity(0.5),
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.primary.withOpacity(0.5),
                   ),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8.0),
-                  borderSide: BorderSide(color: Theme.of(context).colorScheme.primary),
+                  borderSide: BorderSide(
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
                 ),
               ),
             ),
@@ -205,7 +221,9 @@ class _FilterScreenState extends State<FilterScreen> {
                 _selectedDateRange == null
                     ? localizations.selectDateRange
                     : '${localizations.dateRange}: ${DateFormat('dd.MM.yyyy').format(_selectedDateRange!.start)} - ${DateFormat('dd.MM.yyyy').format(_selectedDateRange!.end)}',
-                style: AppTextStyles.bodyText1.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color),
+                style: AppTextStyles.bodyText1.copyWith(
+                  color: Theme.of(context).textTheme.bodyLarge?.color,
+                ),
               ),
               trailing: Icon(
                 Icons.calendar_today,
@@ -221,15 +239,15 @@ class _FilterScreenState extends State<FilterScreen> {
                     return Theme(
                       data: Theme.of(context).copyWith(
                         colorScheme: ColorScheme.light(
-                          primary:
-                              Theme.of(context).colorScheme.primary, // header background color
-                          onPrimary: Theme.of(context).colorScheme.onPrimary, // header text color
-                          onSurface: Theme.of(context).colorScheme.onSurface, // body text color
+                          primary: Theme.of(context).colorScheme.primary,
+                          onPrimary: Theme.of(context).colorScheme.onPrimary,
+                          onSurface: Theme.of(context).colorScheme.onSurface,
                         ),
                         textButtonTheme: TextButtonThemeData(
                           style: TextButton.styleFrom(
-                            foregroundColor:
-                                Theme.of(context).colorScheme.primary, // button text color
+                            foregroundColor: Theme.of(
+                              context,
+                            ).colorScheme.primary,
                           ),
                         ),
                       ),
@@ -263,9 +281,7 @@ class _FilterScreenState extends State<FilterScreen> {
                     dateRange: _selectedDateRange,
                   ),
                 );
-                Navigator.of(
-                  context,
-                ).pop(); // Filtre uygulandıktan sonra geri dön
+                Navigator.of(context).pop();
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Theme.of(context).colorScheme.primary,

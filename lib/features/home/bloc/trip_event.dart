@@ -9,7 +9,13 @@ class LoadTrips extends TripEvent {
   final DateTimeRange? dateRange;
   final String? searchQuery;
 
-  LoadTrips({this.country, this.region, this.category, this.dateRange, this.searchQuery});
+  LoadTrips({
+    this.country,
+    this.region,
+    this.category,
+    this.dateRange,
+    this.searchQuery,
+  });
 }
 
 class ToggleFavorite extends TripEvent {
@@ -17,7 +23,7 @@ class ToggleFavorite extends TripEvent {
   ToggleFavorite(this.tripId);
 }
 
-class ToggleViewType extends TripEvent {} // Grid ↔ List
+class ToggleViewType extends TripEvent {}
 
 class ApplyFilter extends TripEvent {
   final String? country;

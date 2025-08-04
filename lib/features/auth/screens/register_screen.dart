@@ -25,7 +25,6 @@ class RegisterScreen extends StatelessWidget {
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
           if (state is Authenticated) {
-            // Handle authenticated state, e.g., navigate to home
           } else if (state is AuthFailure) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text(localizations.registrationFailedGeneric)),
@@ -245,30 +244,28 @@ class RegisterScreen extends StatelessWidget {
       obscureText: obscure,
       style: AppTextStyles.bodyText1.copyWith(
         color: Theme.of(context).colorScheme.onSurface,
-      ), // Apply text style
+      ),
       decoration: InputDecoration(
         filled: true,
         fillColor: Theme.of(context).colorScheme.onPrimary.withOpacity(0.85),
         hintText: hintText,
         hintStyle: AppTextStyles.bodyText1.copyWith(
           color: AppColors.searchTextColor,
-        ), // Apply hint style
+        ),
         prefixIcon: Icon(
           icon,
           color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
-        ), // Apply icon color
+        ),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(30)),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(30),
           borderSide: BorderSide(
             color: Theme.of(context).colorScheme.onPrimary,
-          ), // Apply border color
+          ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(30),
-          borderSide: const BorderSide(
-            color: AppColors.primaryGreen,
-          ), // Apply focused border color
+          borderSide: const BorderSide(color: AppColors.primaryGreen),
         ),
       ),
     );

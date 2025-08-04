@@ -31,14 +31,13 @@ class AppTheme {
     ),
     colorScheme: const ColorScheme.light(
       primary: AppColors.primaryGreen,
-      secondary: AppColors
-          .searchTextColor, // Using searchTextColor as secondary for now
+      secondary: AppColors.searchTextColor,
       error: AppColors.error,
-      surface: AppColors.backgroundLight, // Replaced background with surface
+      surface: AppColors.backgroundLight,
       onPrimary: AppColors.white,
       onSecondary: AppColors.white,
       onError: AppColors.white,
-      onSurface: AppColors.black, // Replaced onBackground with onSurface
+      onSurface: AppColors.black,
     ),
   );
 

@@ -24,29 +24,33 @@ class TripBloc extends Bloc<TripEvent, TripState> {
       _allTrips = await repository.fetchTrips();
       final favoriteTripIds = await repository.getFavoriteTripIds();
 
-      // Favori durumlarını güncelle
       _allTrips = _allTrips.map((trip) {
         return trip.copyWith(isFavorite: favoriteTripIds.contains(trip.id));
       }).toList();
 
-      // Yükleme sırasında filtreleri uygula
       List<Trip> filteredTrips = List.from(_allTrips);
       if (event.country != null && event.country!.isNotEmpty) {
         filteredTrips = filteredTrips
-            .where((trip) =>
-                trip.country.toLowerCase() == event.country!.toLowerCase())
+            .where(
+              (trip) =>
+                  trip.country.toLowerCase() == event.country!.toLowerCase(),
+            )
             .toList();
       }
       if (event.region != null && event.region!.isNotEmpty) {
         filteredTrips = filteredTrips
-            .where((trip) =>
-                trip.region.toLowerCase() == event.region!.toLowerCase())
+            .where(
+              (trip) =>
+                  trip.region.toLowerCase() == event.region!.toLowerCase(),
+            )
             .toList();
       }
       if (event.category != null && event.category!.isNotEmpty) {
         filteredTrips = filteredTrips
-            .where((trip) =>
-                trip.category.toLowerCase() == event.category!.toLowerCase())
+            .where(
+              (trip) =>
+                  trip.category.toLowerCase() == event.category!.toLowerCase(),
+            )
             .toList();
       }
       if (event.dateRange != null) {
@@ -60,8 +64,11 @@ class TripBloc extends Bloc<TripEvent, TripState> {
 
       if (event.searchQuery != null && event.searchQuery!.isNotEmpty) {
         filteredTrips = filteredTrips
-            .where((trip) =>
-                trip.title.toLowerCase().contains(event.searchQuery!.toLowerCase()))
+            .where(
+              (trip) => trip.title.toLowerCase().contains(
+                event.searchQuery!.toLowerCase(),
+              ),
+            )
             .toList();
       }
 
@@ -71,21 +78,21 @@ class TripBloc extends Bloc<TripEvent, TripState> {
     }
   }
 
-  Future<void> _onToggleFavorite(ToggleFavorite event, Emitter<TripState> emit) async {
+  Future<void> _onToggleFavorite(
+    ToggleFavorite event,
+    Emitter<TripState> emit,
+  ) async {
     final index = _allTrips.indexWhere((t) => t.id == event.tripId);
     if (index != -1) {
       final currentTrip = _allTrips[index];
       final newFavoriteStatus = !currentTrip.isFavorite;
 
-      // UI'ı hemen güncelle (optimistik güncelleme)
       _allTrips[index] = currentTrip.copyWith(isFavorite: newFavoriteStatus);
       emit(TripLoaded(List.from(_allTrips), isGridView: isGrid));
 
       try {
-        // Firestore'da favori durumunu güncelle
         await repository.toggleFavoriteStatus(event.tripId, newFavoriteStatus);
       } catch (e) {
-        // Hata durumunda UI'ı geri al
         _allTrips[index] = currentTrip.copyWith(isFavorite: !newFavoriteStatus);
         emit(TripLoaded(List.from(_allTrips), isGridView: isGrid));
         emit(TripError('Favori durumu güncellenemedi: $e'));

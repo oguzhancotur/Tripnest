@@ -18,13 +18,11 @@ class SplashScreen extends StatelessWidget {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Arka plan görseli
           Image.asset('assets/images/splash.png', fit: BoxFit.cover),
 
-          // Yazılar sol üstte
           Positioned(
-            top: height * 0.07, // örneğin 80px => %10
-            left: width * 0.04, // örneğin 32px => %8
+            top: height * 0.07,
+            left: width * 0.04,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -63,15 +61,14 @@ class SplashScreen extends StatelessWidget {
             ),
           ),
 
-          // Buton alt ortada
           Positioned(
-            bottom: height * 0.06, // örneğin 50px => %6
+            bottom: height * 0.06,
             left: 0,
             right: 0,
             child: Center(
               child: SizedBox(
-                width: width * 0.7, // örneğin 270px
-                height: height * 0.06, // örneğin 55px
+                width: width * 0.7,
+                height: height * 0.06,
                 child: ElevatedButton(
                   onPressed: () {
                     context.go('/login');

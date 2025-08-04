@@ -16,12 +16,11 @@ class ScaffoldWithNavBar extends StatelessWidget {
     return Scaffold(
       body: navigationShell,
       bottomNavigationBar: SizedBox(
-        height: 90, // Yeterli yükseklik veriyoruz ki logo dışarı taşabilsin
+        height: 90,
         child: Stack(
           alignment: Alignment.topCenter,
-          clipBehavior: Clip.none, // dışarı taşmasına izin ver
+          clipBehavior: Clip.none,
           children: [
-            // Arka plan bar
             Positioned(
               bottom: 0,
               left: 0,
@@ -29,16 +28,16 @@ class ScaffoldWithNavBar extends StatelessWidget {
               child: Container(
                 height: 70,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor, // Use theme color
+                  color: Theme.of(context).cardColor,
                   borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(50),
                     topRight: Radius.circular(50),
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: Theme.of(context).shadowColor, // Use theme color
+                      color: Theme.of(context).shadowColor,
                       blurRadius: 10,
-                    )
+                    ),
                   ],
                 ),
                 child: Row(
@@ -61,7 +60,6 @@ class ScaffoldWithNavBar extends StatelessWidget {
               ),
             ),
 
-            // Logo (bar'ın üstüne taşan)
             Positioned(
               top: -20,
               child: Container(
@@ -72,9 +70,9 @@ class ScaffoldWithNavBar extends StatelessWidget {
                   color: AppColors.primaryGreen,
                   boxShadow: [
                     BoxShadow(
-                      color: Theme.of(context).shadowColor, // Use theme color
+                      color: Theme.of(context).shadowColor,
                       blurRadius: 4,
-                    )
+                    ),
                   ],
                 ),
                 child: ClipOval(
@@ -98,7 +96,9 @@ class ScaffoldWithNavBar extends StatelessWidget {
     required int index,
   }) {
     final isSelected = navigationShell.currentIndex == index;
-    final color = isSelected ? AppColors.primaryGreen : Theme.of(context).iconTheme.color; // Use theme icon color
+    final color = isSelected
+        ? AppColors.primaryGreen
+        : Theme.of(context).iconTheme.color;
 
     return GestureDetector(
       onTap: () {
@@ -119,10 +119,7 @@ class ScaffoldWithNavBar extends StatelessWidget {
           SizedBox(height: MediaQuery.of(context).size.height * 0.001),
           Text(
             label,
-            style: AppTextStyles.bodyText2.copyWith(
-              color: color,
-              fontSize: 12,
-            ),
+            style: AppTextStyles.bodyText2.copyWith(color: color, fontSize: 12),
           ),
         ],
       ),

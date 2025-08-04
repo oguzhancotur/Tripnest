@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:firebase_auth/firebase_auth.dart'; // FirebaseAuth için import
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:tripnest/core/theme/app_text_styles.dart';
 import 'package:tripnest/features/auth/repository/auth_repository.dart';
 import 'package:tripnest/features/auth/repository/user_repository.dart';
@@ -17,7 +17,7 @@ import 'features/auth/bloc/auth_bloc.dart';
 import 'features/home/bloc/trip_bloc.dart';
 import 'features/home/bloc/trip_event.dart';
 import 'features/home/repository/trip_repository.dart';
-import 'package:tripnest/core/theme/app_theme.dart'; // Import AppTheme
+import 'package:tripnest/core/theme/app_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -88,13 +88,11 @@ class _MyAppState extends State<MyApp> {
       ],
       child: BlocBuilder<SettingsBloc, SettingsState>(
         builder: (context, state) {
-          AppTextStyles.initializeTextStyles(
-            context,
-          ); // Initialize text styles based on current theme
+          AppTextStyles.initializeTextStyles(context);
           return MaterialApp.router(
             debugShowCheckedModeBanner: false,
             theme: AppTheme.lightTheme,
-            darkTheme: AppTheme.darkTheme, // Use AppTheme.darkTheme
+            darkTheme: AppTheme.darkTheme,
             themeMode: state.themeMode,
             locale: state.locale,
             localizationsDelegates: const [
